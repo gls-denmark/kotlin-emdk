@@ -1,6 +1,5 @@
 plugins {
-    id("com.android.library")
-    id("org.jetbrains.kotlin.android")
+    alias(libs.plugins.android.library)
     id("maven-publish")
 }
 
@@ -10,7 +9,7 @@ val libraryVersion = "2.0.1"
 
 android {
     namespace = "dk.gls.kemdk"
-    compileSdk = 33
+    compileSdk = 37
 
     defaultConfig {
         minSdk = 30
@@ -25,11 +24,8 @@ android {
         }
     }
     compileOptions {
-        sourceCompatibility = JavaVersion.VERSION_11
-        targetCompatibility = JavaVersion.VERSION_11
-    }
-    kotlinOptions {
-        jvmTarget = "11"
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
     }
     publishing {
         singleVariant("release") {
@@ -39,30 +35,18 @@ android {
     }
 }
 
-kotlin {
-    jvmToolchain(17)
-}
-
 dependencies {
     /* android */
-    implementation("androidx.appcompat:appcompat:1.6.1")
+    implementation(libs.androidx.appcompat)
 
     /* emdk */
-    val emdkVersion = "9.1.1"
-    compileOnly("com.symbol:emdk:$emdkVersion")
+    compileOnly(libs.emdk)
 
-
-    /* coroutines */
-    val coroutinesVersion = "1.7.3"
-    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:$coroutinesVersion")
-
-    /* junit */
-    testImplementation("junit:junit:4.13.2")
-
-    /* mockk */
-    val mockkVersion = "1.13.8"
-    testImplementation("io.mockk:mockk-android:$mockkVersion")
-    testImplementation("io.mockk:mockk-agent:$mockkVersion")
+    /* test */
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(libs.junit)
+    testImplementation(libs.mockk.android)
+    testImplementation(libs.mockk.agent)
 }
 
 publishing {
