@@ -1,8 +1,7 @@
 @file:OptIn(ExperimentalCoroutinesApi::class)
 
-package dk.gls.kotlin_emdk
+package dk.gls.kemdk
 
-import dk.gls.kemdk.EMDKResult
 import dk.gls.kemdk.deviceInformation.DeviceInformation
 import dk.gls.kemdk.emdk.EMDKIntegration
 import dk.gls.kemdk.emdk.EMDKThrowable
@@ -10,8 +9,6 @@ import dk.gls.kemdk.model.OEMInfo
 import dk.gls.kemdk.model.RetryConfiguration
 import dk.gls.kemdk.oemInfo.OEMInfoRequester
 import dk.gls.kemdk.oemInfo.OEMInfoThrowable
-import dk.gls.kemdk.toKEMDKFailure
-import dk.gls.kemdk.toKEMDKSuccess
 import io.mockk.coEvery
 import io.mockk.mockk
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -69,7 +66,7 @@ class DeviceInformationTest {
         val oemInfoRequester = mockk<OEMInfoRequester>(relaxed = true) {
             coEvery {
                 retrieveOEMInfo(any())
-            } returns OEMInfoThrowable.DataNotAccessible.toKEMDKFailure() andThen macAddress.toKEMDKSuccess()
+            } returns OEMInfoThrowable.DataNotAccessible().toKEMDKFailure() andThen macAddress.toKEMDKSuccess()
         }
 
         val sut = DeviceInformation(

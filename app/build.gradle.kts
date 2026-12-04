@@ -1,16 +1,19 @@
 plugins {
-    id("com.android.application")
-    id("org.jetbrains.kotlin.android")
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.compose.compiler)
 }
 
 android {
     namespace = "dk.gls.kotlin_emdk"
-    compileSdk = 33
-
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
     defaultConfig {
         applicationId = "dk.gls.kotlin_emdk"
         minSdk = 30
-        targetSdk = 33
+        targetSdk = 37
         versionCode = 1
         versionName = "1.0"
 
@@ -41,14 +44,8 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions {
-        jvmTarget = "17"
-    }
     buildFeatures {
         compose = true
-    }
-    composeOptions {
-        kotlinCompilerExtensionVersion = "1.4.4"
     }
     packaging {
         resources {
@@ -58,24 +55,14 @@ android {
 }
 
 dependencies {
-
-    /*
-    This project will not build if the desired version does not exist in repository
-    Therefore we can start building with direct reference to the project
-    Once build and published, we can test the uploaded library by referring to the repository instead
-    See https://jitpack.io/#gls-denmark/kotlin-emdk for available versions
-     */
-
-//    def emdk_version = "x.y.z"
-//    implementation "com.github.gls-denmark:kotlin-emdk:$emdk_version"
     implementation(project(":kemdk"))
 
-    implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.6.1")
-    implementation("androidx.lifecycle:lifecycle-runtime-compose:2.6.1")
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.runtime.compose)
 
-    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.0"))
-    implementation("androidx.activity:activity-compose:1.7.2")
-    implementation(platform("androidx.compose:compose-bom:2022.10.00"))
-    implementation("androidx.compose.ui:ui-tooling-preview")
-    implementation("androidx.compose.material3:material3")
+    implementation(libs.androidx.activity.compose)
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.material3.material3)
+    debugImplementation(libs.androidx.compose.ui.tooling)
 }

@@ -45,7 +45,7 @@ class OEMInfoRequester(
                         return if(data.isNotBlank()) {
                             data.toKEMDKSuccess()
                         } else {
-                            OEMInfoThrowable.DataNotAccessible.toKEMDKFailure()
+                            OEMInfoThrowable.DataNotAccessible().toKEMDKFailure()
                         }
                     }
                 }
@@ -57,7 +57,7 @@ class OEMInfoRequester(
             cursor?.close()
         }
 
-        return OEMInfoThrowable.DataNotAccessible.toKEMDKFailure()
+        return OEMInfoThrowable.DataNotAccessible().toKEMDKFailure()
     }
 
     companion object {

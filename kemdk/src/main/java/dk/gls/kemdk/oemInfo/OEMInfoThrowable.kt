@@ -8,6 +8,6 @@ sealed class OEMInfoThrowable(message: String, cause: Throwable? = null) : Throw
 
     class ExceptionReadingData(cause: Throwable) : OEMInfoThrowable("Exception reading data", cause)
 
-    object DataNotAccessible : OEMInfoThrowable("Data not present")
+    class DataNotAccessible : OEMInfoThrowable("Data not present")
 
 }
