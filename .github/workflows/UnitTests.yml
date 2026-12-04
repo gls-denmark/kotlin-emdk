@@ -6,7 +6,7 @@ on:
 
 jobs:
   tests:
-    runs-on: taastrup
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
